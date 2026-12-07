@@ -9,6 +9,7 @@ main{max-width:980px;margin:auto;padding:20px}.card{background:var(--c);border:1
 h2{margin:0 0 12px;color:var(--g);font-size:1.15rem}input,select{font:inherit;padding:9px;border:1.5px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
 button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:7px 5px;border-bottom:1px solid var(--b);text-align:left}
+@media print{body>header,#login,#app>section:not(#cc){display:none!important}}
 .f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.er{color:#a3262a}.ov{overflow-x:auto}
 </style></head><body>
 <header><b>Administration – ALMAARIFA Espace Parents</b><button id="out" hidden>Se déconnecter</button></header>
@@ -21,6 +22,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:7px 5px
 <div class="ov"><table><thead><tr><th>Classe</th><th>Période</th><th>Année</th><th>Validé</th><th>Publié</th><th>Masqué</th></tr></thead><tbody id="pt"></tbody></table></div>
 <p><small>Un bulletin n’est visible par les parents que s’il est validé, publié et non masqué.</small></p></section>
 <section class="card"><h2>Code confidentiel d’une famille</h2><div class="f"><input id="sid" placeholder="Identifiant de l’élève"><button id="mk">Générer un code</button></div><p id="code"></p><p><small>Le code n’est affiché qu’une fois et n’est pas conservé en clair. Générer un nouveau code remplace l’ancien.</small></p></section>
+<section class="card" id="cc"><h2>Codes de toute une classe</h2><div class="f"><input id="cl" placeholder="Nom de la classe (ex. 6ème A)"><button id="mkc">Générer les codes</button><button id="prt" type="button">Imprimer</button></div><div class="ov"><table><thead><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Code</th></tr></thead><tbody id="cl-out"></tbody></table></div><p><small>Les anciens codes de cette classe sont remplacés. Imprimez et découpez une fiche par famille.</small></p></section>
 <section class="card"><h2>Journal des consultations (50 derniers)</h2><div class="ov"><table><thead><tr><th>Date</th><th>Matricule</th><th>Élève</th><th>Action</th><th>Résultat</th></tr></thead><tbody id="lg"></tbody></table></div></section>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -40,11 +42,13 @@ async function load(){
  $('#pt').innerHTML=(p.data||[]).map(function(r){return '<tr><td>'+esc(r.class_id)+'</td><td>'+r.period+'</td><td>'+esc(r.school_year)+'</td>'+['validated','published','hidden'].map(function(f){return '<td><input type="checkbox" data-c="'+esc(r.class_id)+'" data-p="'+r.period+'" data-y="'+esc(r.school_year)+'" data-f="'+f+'"'+(r[f]?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="6">Aucune classe. Ajoutez-en une ci-dessus.</td></tr>';
  var l=await sb.from('consult_log').select('*').order('at',{ascending:false}).limit(50);
  $('#lg').innerHTML=(l.data||[]).map(function(r){return '<tr><td>'+new Date(r.at).toLocaleString('fr-FR')+'</td><td>'+esc(r.matricule)+'</td><td>'+esc(r.student_id)+'</td><td>'+esc(r.action)+'</td><td>'+(r.success?'Réussi':'Refusé')+'</td></tr>'}).join('')}
-$('#go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('ahnethiernodjiby@gmail.com').value,password:$('2004ahne').value});$('#msg').textContent=r.error?'E-mail ou mot de passe incorrect.':'';if(!r.error)start()};
+$('#go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});$('#msg').textContent=r.error?'E-mail ou mot de passe incorrect.':'';if(!r.error)start()};
 $('#out').onclick=async function(){await sb.auth.signOut();view(false)};
 $('#en').onchange=async function(){var r=await sb.from('parent_settings').update({enabled:this.checked}).eq('id',1);if(r.error){alert('Échec de l’enregistrement.');load()}};
 $('#pa').onclick=async function(){var r=await sb.from('bulletin_publication').insert({class_id:$('#pc').value.trim(),period:$('#pp').value,school_year:$('#py').value.trim()});if(r.error)alert('Ajout impossible (déjà existant ?).');load()};
 $('#pt').onchange=async function(e){var d=e.target.dataset,o={};o[d.f]=e.target.checked;var r=await sb.from('bulletin_publication').update(o).match({class_id:d.c,period:d.p,school_year:d.y});if(r.error){alert('Échec de l’enregistrement.');load()}};
 $('#mk').onclick=async function(){var r=await sb.rpc('make_parent_code',{p_student:$('#sid').value.trim()});$('#code').innerHTML=r.error?'<span class="er">Échec : '+esc(r.error.message)+'</span>':'Code à remettre à la famille : <b>'+esc(r.data)+'</b>'};
+$('#mkc').onclick=async function(){var r=await sb.rpc('make_class_codes',{p_class:$('#cl').value.trim()});$('#cl-out').innerHTML=r.error?'<tr><td colspan="4" class="er">Échec : '+esc(r.error.message)+'</td></tr>':((r.data||[]).map(function(x){return '<tr><td>'+esc(x.r_mat)+'</td><td>'+esc(x.r_nom)+'</td><td>'+esc(x.r_prenom)+'</td><td><b>'+esc(x.r_code)+'</b></td></tr>'}).join('')||'<tr><td colspan="4">Aucun élève dans cette classe.</td></tr>')};
+$('#prt').onclick=function(){window.print()};
 start();
 </script></body></html>
