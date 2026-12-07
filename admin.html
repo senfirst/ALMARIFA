@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Administration – ALMAARIFA Espace Parents</title>
+<style>
+:root{--g:#0f5a2c;--bg:#f2f3f1;--c:#fff;--t:#1b261f;--b:#dde1dc}
+@media(prefers-color-scheme:dark){:root{--g:#4fb06f;--bg:#101612;--c:#18211b;--t:#e8eee9;--b:#2b372f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 Segoe UI,Roboto,Arial,sans-serif}
+header{background:#0b4423;color:#fff;padding:14px 20px;border-bottom:4px solid #f2c500;display:flex;justify-content:space-between;align-items:center;gap:10px}
+main{max-width:980px;margin:auto;padding:20px}.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:20px;margin-bottom:18px}
+h2{margin:0 0 12px;color:var(--g);font-size:1.15rem}input,select{font:inherit;padding:9px;border:1.5px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
+button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:7px 5px;border-bottom:1px solid var(--b);text-align:left}
+.f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.er{color:#a3262a}.ov{overflow-x:auto}
+</style></head><body>
+<header><b>Administration – ALMAARIFA Espace Parents</b><button id="out" hidden>Se déconnecter</button></header>
+<main>
+<section class="card" id="login"><h2>Connexion administrateur</h2><div class="f"><input id="em" type="email" placeholder="E-mail" autocomplete="username"><input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password"><button id="go">Se connecter</button></div><p id="msg" class="er" role="alert"></p></section>
+<div id="app" hidden>
+<section class="card"><h2>Consultation par les parents</h2><label><input type="checkbox" id="en"> Consultation ouverte</label></section>
+<section class="card"><h2>Publication des bulletins</h2>
+<div class="f"><input id="pc" placeholder="Identifiant de la classe"><select id="pp"><option>T1</option><option>T2</option><option>T3</option></select><input id="py" value="2026-2027" size="9"><button id="pa">Ajouter</button></div>
+<div class="ov"><table><thead><tr><th>Classe</th><th>Période</th><th>Année</th><th>Validé</th><th>Publié</th><th>Masqué</th></tr></thead><tbody id="pt"></tbody></table></div>
+<p><small>Un bulletin n’est visible par les parents que s’il est validé, publié et non masqué.</small></p></section>
+<section class="card"><h2>Code confidentiel d’une famille</h2><div class="f"><input id="sid" placeholder="Identifiant de l’élève"><button id="mk">Générer un code</button></div><p id="code"></p><p><small>Le code n’est affiché qu’une fois et n’est pas conservé en clair. Générer un nouveau code remplace l’ancien.</small></p></section>
+<section class="card"><h2>Journal des consultations (50 derniers)</h2><div class="ov"><table><thead><tr><th>Date</th><th>Matricule</th><th>Élève</th><th>Action</th><th>Résultat</th></tr></thead><tbody id="lg"></tbody></table></div></section>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+var $=function(s){return document.querySelector(s)},C=window.CFG||{};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+if(!C.SUPABASE_URL){$('#msg').textContent='Renseignez SUPABASE_URL et ANON_KEY dans config.js.'}
+var sb=C.SUPABASE_URL?supabase.createClient(C.SUPABASE_URL,C.ANON_KEY):null;
+function view(on){$('#login').hidden=on;$('#app').hidden=!on;$('#out').hidden=!on}
+async function start(){if(!sb)return;var s=(await sb.auth.getSession()).data.session;if(!s)return view(false);
+ var ok=(await sb.rpc('is_parent_admin')).data;if(!ok){await sb.auth.signOut();$('#msg').textContent='Ce compte n’a pas accès à l’administration.';return view(false)}
+ view(true);load()}
+async function load(){
+ var st=await sb.from('parent_settings').select('enabled').eq('id',1).single();$('#en').checked=!!(st.data&&st.data.enabled);
+ var p=await sb.from('bulletin_publication').select('*').order('school_year').order('class_id').order('period');
+ $('#pt').innerHTML=(p.data||[]).map(function(r){return '<tr><td>'+esc(r.class_id)+'</td><td>'+r.period+'</td><td>'+esc(r.school_year)+'</td>'+['validated','published','hidden'].map(function(f){return '<td><input type="checkbox" data-c="'+esc(r.class_id)+'" data-p="'+r.period+'" data-y="'+esc(r.school_year)+'" data-f="'+f+'"'+(r[f]?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="6">Aucune classe. Ajoutez-en une ci-dessus.</td></tr>';
+ var l=await sb.from('consult_log').select('*').order('at',{ascending:false}).limit(50);
+ $('#lg').innerHTML=(l.data||[]).map(function(r){return '<tr><td>'+new Date(r.at).toLocaleString('fr-FR')+'</td><td>'+esc(r.matricule)+'</td><td>'+esc(r.student_id)+'</td><td>'+esc(r.action)+'</td><td>'+(r.success?'Réussi':'Refusé')+'</td></tr>'}).join('')}
+$('#go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});$('#msg').textContent=r.error?'E-mail ou mot de passe incorrect.':'';if(!r.error)start()};
+$('#out').onclick=async function(){await sb.auth.signOut();view(false)};
+$('#en').onchange=async function(){var r=await sb.from('parent_settings').update({enabled:this.checked}).eq('id',1);if(r.error){alert('Échec de l’enregistrement.');load()}};
+$('#pa').onclick=async function(){var r=await sb.from('bulletin_publication').insert({class_id:$('#pc').value.trim(),period:$('#pp').value,school_year:$('#py').value.trim()});if(r.error)alert('Ajout impossible (déjà existant ?).');load()};
+$('#pt').onchange=async function(e){var d=e.target.dataset,o={};o[d.f]=e.target.checked;var r=await sb.from('bulletin_publication').update(o).match({class_id:d.c,period:d.p,school_year:d.y});if(r.error){alert('Échec de l’enregistrement.');load()}};
+$('#mk').onclick=async function(){var r=await sb.rpc('make_parent_code',{p_student:$('#sid').value.trim()});$('#code').innerHTML=r.error?'<span class="er">Échec : '+esc(r.error.message)+'</span>':'Code à remettre à la famille : <b>'+esc(r.data)+'</b>'};
+start();
+</script></body></html>
