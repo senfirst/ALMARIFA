@@ -42,7 +42,7 @@ async function load(){
  $('#pt').innerHTML=(p.data||[]).map(function(r){return '<tr><td>'+esc(r.class_id)+'</td><td>'+r.period+'</td><td>'+esc(r.school_year)+'</td>'+['validated','published','hidden'].map(function(f){return '<td><input type="checkbox" data-c="'+esc(r.class_id)+'" data-p="'+r.period+'" data-y="'+esc(r.school_year)+'" data-f="'+f+'"'+(r[f]?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="6">Aucune classe. Ajoutez-en une ci-dessus.</td></tr>';
  var l=await sb.from('consult_log').select('*').order('at',{ascending:false}).limit(50);
  $('#lg').innerHTML=(l.data||[]).map(function(r){return '<tr><td>'+new Date(r.at).toLocaleString('fr-FR')+'</td><td>'+esc(r.matricule)+'</td><td>'+esc(r.student_id)+'</td><td>'+esc(r.action)+'</td><td>'+(r.success?'Réussi':'Refusé')+'</td></tr>'}).join('')}
-$('#go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});$('#msg').textContent=r.error?'E-mail ou mot de passe incorrect.':'';if(!r.error)start()};
+$('#go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});$('#msg').textContent=r.error?'Connexion refusée : '+r.error.message:'';if(!r.error)start()};
 $('#out').onclick=async function(){await sb.auth.signOut();view(false)};
 $('#en').onchange=async function(){var r=await sb.from('parent_settings').update({enabled:this.checked}).eq('id',1);if(r.error){alert('Échec de l’enregistrement.');load()}};
 $('#pa').onclick=async function(){var r=await sb.from('bulletin_publication').insert({class_id:$('#pc').value.trim(),period:$('#pp').value,school_year:$('#py').value.trim()});if(r.error)alert('Ajout impossible (déjà existant ?).');load()};
