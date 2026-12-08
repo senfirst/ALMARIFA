@@ -1,54 +1,83 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Administration – ALMAARIFA Espace Parents</title>
 <style>
-:root{--g:#0f5a2c;--bg:#f2f3f1;--c:#fff;--t:#1b261f;--b:#dde1dc}
-@media(prefers-color-scheme:dark){:root{--g:#4fb06f;--bg:#101612;--c:#18211b;--t:#e8eee9;--b:#2b372f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 Segoe UI,Roboto,Arial,sans-serif}
+:root{--g:#0f5a2c;--g2:#0b4423;--bg:#f2f3f1;--c:#fff;--t:#1b261f;--m:#5d6a62;--b:#dde1dc;--ok:#1d7a3e;--er:#a3262a}
+@media(prefers-color-scheme:dark){:root{--g:#4fb06f;--bg:#101612;--c:#18211b;--t:#e8eee9;--m:#9aa89f;--b:#2b372f;--ok:#58c07a;--er:#ef7b7e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:17px/1.5 Segoe UI,Roboto,Arial,sans-serif}
 header{background:#0b4423;color:#fff;padding:14px 20px;border-bottom:4px solid #f2c500;display:flex;justify-content:space-between;align-items:center;gap:10px}
-main{max-width:980px;margin:auto;padding:20px}.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:20px;margin-bottom:18px}
-h2{margin:0 0 12px;color:var(--g);font-size:1.15rem}input,select{font:inherit;padding:9px;border:1.5px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
+main{max-width:960px;margin:auto;padding:20px}.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:20px;margin-bottom:18px}
+h2{margin:0 0 6px;color:var(--g);font-size:1.2rem}.hint{color:var(--m);font-size:.92rem;margin:0 0 12px}
+input{font:inherit;padding:10px;border:1.5px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
 button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:7px 5px;border-bottom:1px solid var(--b);text-align:left}
-@media print{body>header,#login,#app>section:not(#cc){display:none!important}}
-.f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.er{color:#a3262a}.ov{overflow-x:auto}
+button.alt{background:none;color:var(--g);border:1.5px solid var(--g);padding:7px 12px;font-size:.92rem}button:disabled{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1px solid var(--b);text-align:left;vertical-align:middle}
+.f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.er{color:var(--er)}.ov{overflow-x:auto}
+.pill{min-width:118px;font-size:.92rem;background:var(--b);color:var(--m)}.pill.on{background:var(--ok);color:#fff}
+.main-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.state{font-weight:700}.state.on{color:var(--ok)}.state.off{color:var(--er)}
+.fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+.fiche{border:1.5px dashed var(--m);border-radius:8px;padding:12px;font-size:.95rem;break-inside:avoid}.fiche b.code{font-size:1.2rem;letter-spacing:.04em}
+summary{cursor:pointer;font-weight:600;color:var(--g)}
+#st{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--g2);color:#fff;padding:10px 18px;border-radius:8px;display:none;max-width:90vw}
+@media print{body>header,#login,#app>section:not(#cc),#cc .noprint,#st{display:none!important}body{background:#fff;color:#000}.card{border:0}.fiche{color:#000;border-color:#000}}
 </style></head><body>
-<header><b>Administration – ALMAARIFA Espace Parents</b><button id="out" hidden>Se déconnecter</button></header>
+<header><b>Administration – ALMAARIFA Espace Parents</b><button id="out" class="alt" style="color:#fff;border-color:#fff" hidden>Se déconnecter</button></header>
 <main>
-<section class="card" id="login"><h2>Connexion administrateur</h2><div class="f"><input id="em" type="email" placeholder="E-mail" autocomplete="username"><input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password"><button id="go">Se connecter</button></div><p id="msg" class="er" role="alert"></p></section>
+<section class="card" id="login"><h2>Connexion</h2><div class="f"><input id="em" type="email" placeholder="E-mail" autocomplete="username"><input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password"><button id="go">Se connecter</button></div><p id="msg" class="er" role="alert"></p></section>
 <div id="app" hidden>
-<section class="card"><h2>Consultation par les parents</h2><label><input type="checkbox" id="en"> Consultation ouverte</label></section>
-<section class="card"><h2>Publication des bulletins</h2>
-<div class="f"><input id="pc" placeholder="Identifiant de la classe"><select id="pp"><option>T1</option><option>T2</option><option>T3</option></select><input id="py" value="2026-2027" size="9"><button id="pa">Ajouter</button></div>
-<div class="ov"><table><thead><tr><th>Classe</th><th>Période</th><th>Année</th><th>Validé</th><th>Publié</th><th>Masqué</th></tr></thead><tbody id="pt"></tbody></table></div>
-<p><small>Un bulletin n’est visible par les parents que s’il est validé, publié et non masqué.</small></p></section>
-<section class="card"><h2>Code confidentiel d’une famille</h2><div class="f"><input id="sid" placeholder="Identifiant de l’élève"><button id="mk">Générer un code</button></div><p id="code"></p><p><small>Le code n’est affiché qu’une fois et n’est pas conservé en clair. Générer un nouveau code remplace l’ancien.</small></p></section>
-<section class="card" id="cc"><h2>Codes de toute une classe</h2><div class="f"><input id="cl" placeholder="Nom de la classe (ex. 6ème A)"><button id="mkc">Générer les codes</button><button id="prt" type="button">Imprimer</button></div><div class="ov"><table><thead><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Code</th></tr></thead><tbody id="cl-out"></tbody></table></div><p><small>Les anciens codes de cette classe sont remplacés. Imprimez et découpez une fiche par famille.</small></p></section>
-<section class="card"><h2>Journal des consultations (50 derniers)</h2><div class="ov"><table><thead><tr><th>Date</th><th>Matricule</th><th>Élève</th><th>Action</th><th>Résultat</th></tr></thead><tbody id="lg"></tbody></table></div></section>
+<section class="card"><div class="main-sw"><div><h2>Consultation par les parents</h2><p class="hint" style="margin:0">Interrupteur général : fermé, plus aucun parent ne peut consulter.</p></div>
+<div class="f"><span id="enx" class="state"></span><button id="en"></button></div></div></section>
+<section class="card"><h2>Bulletins par classe – <span id="yr"></span></h2><p class="hint">Cliquez sur un trimestre pour publier le bulletin de toute la classe, ou pour le retirer.</p>
+<div class="ov"><table><thead><tr><th>Classe</th><th>T1</th><th>T2</th><th>T3</th><th>Codes des familles</th></tr></thead><tbody id="cls"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div></section>
+<section class="card" id="cc" hidden><div class="f noprint" style="justify-content:space-between"><div><h2 id="cct"></h2><p class="hint" style="margin:0">Ces codes ne seront plus affichés après fermeture. Imprimez et découpez une fiche par famille.</p></div><button id="prt">Imprimer</button></div><div class="fiches" id="fch"></div></section>
+<section class="card"><details><summary>Autres outils : code d’un seul élève, journal</summary>
+<div style="margin-top:14px"><b>Code d’un seul élève</b><div class="f" style="margin-top:6px"><input id="sid" placeholder="Matricule"><button id="mk" class="alt">Générer</button><span id="code"></span></div></div>
+<div class="ov" style="margin-top:18px"><b>Dernières consultations</b><table><thead><tr><th>Date</th><th>Matricule</th><th>Action</th><th>Résultat</th></tr></thead><tbody id="lg"></tbody></table></div></details></section>
 </div></main>
+<div id="st" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-var $=function(s){return document.querySelector(s)},C=window.CFG||{};
+var $=function(s){return document.querySelector(s)},C=window.CFG||{},YEAR=C.YEAR||'2026-2027',PUB={},K={},EN=false,PER=['T1','T2','T3'];
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function note(t){var e=$('#st');e.textContent=t;e.style.display='block';clearTimeout(note.h);note.h=setTimeout(function(){e.style.display='none'},3500)}
 if(!C.SUPABASE_URL){$('#msg').textContent='Renseignez SUPABASE_URL et ANON_KEY dans config.js.'}
 var sb=C.SUPABASE_URL?supabase.createClient(C.SUPABASE_URL,C.ANON_KEY):null;
 function view(on){$('#login').hidden=on;$('#app').hidden=!on;$('#out').hidden=!on}
 async function start(){if(!sb)return;var s=(await sb.auth.getSession()).data.session;if(!s)return view(false);
  var ok=(await sb.rpc('is_parent_admin')).data;if(!ok){await sb.auth.signOut();$('#msg').textContent='Ce compte n’a pas accès à l’administration.';return view(false)}
- view(true);load()}
+ view(true);$('#yr').textContent=YEAR;load()}
+function setEn(v){EN=v;$('#enx').textContent=v?'Ouverte':'Fermée';$('#enx').className='state '+(v?'on':'off');$('#en').textContent=v?'Fermer la consultation':'Ouvrir la consultation'}
 async function load(){
- var st=await sb.from('parent_settings').select('enabled').eq('id',1).single();$('#en').checked=!!(st.data&&st.data.enabled);
- var p=await sb.from('bulletin_publication').select('*').order('school_year').order('class_id').order('period');
- $('#pt').innerHTML=(p.data||[]).map(function(r){return '<tr><td>'+esc(r.class_id)+'</td><td>'+r.period+'</td><td>'+esc(r.school_year)+'</td>'+['validated','published','hidden'].map(function(f){return '<td><input type="checkbox" data-c="'+esc(r.class_id)+'" data-p="'+r.period+'" data-y="'+esc(r.school_year)+'" data-f="'+f+'"'+(r[f]?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="6">Aucune classe. Ajoutez-en une ci-dessus.</td></tr>';
+ var st=await sb.from('parent_settings').select('enabled').eq('id',1).single();setEn(!!(st.data&&st.data.enabled));
+ var cl=await sb.rpc('admin_classes');
+ if(cl.error){$('#cls').innerHTML='<tr><td colspan="5" class="er">Liste des classes indisponible. Avez-vous exécuté 003_simplification_admin.sql ?</td></tr>'}
+ else{var pb=await sb.from('bulletin_publication').select('class_id,period,validated,published,hidden').eq('school_year',YEAR);
+  PUB={};(pb.data||[]).forEach(function(r){PUB[r.class_id+'|'+r.period]=r.validated&&r.published&&!r.hidden});
+  K={};(cl.data||[]).forEach(function(c){K[c.classe]=c});
+  $('#cls').innerHTML=(cl.data||[]).map(function(c){var miss=c.effectif-c.avec_code,e=esc(c.classe);
+   return '<tr><td><b>'+e+'</b><br><small class="hint">'+c.effectif+' élèves</small></td>'+PER.map(function(p){var on=PUB[c.classe+'|'+p];return '<td><button class="pill'+(on?' on':'')+'" data-c="'+e+'" data-p="'+p+'" data-on="'+(on?1:0)+'">'+(on?'Publié':'Non publié')+'</button></td>'}).join('')+
+   '<td><small class="hint">'+c.avec_code+' sur '+c.effectif+'</small><br><button class="alt" data-gen="'+e+'" data-new="1"'+(miss?'':' disabled')+'>Codes manquants</button> <button class="alt" data-gen="'+e+'" data-new="0">Tout régénérer</button></td></tr>'}).join('')||'<tr><td colspan="5">Aucune classe : importez d’abord les élèves.</td></tr>'}
  var l=await sb.from('consult_log').select('*').order('at',{ascending:false}).limit(50);
- $('#lg').innerHTML=(l.data||[]).map(function(r){return '<tr><td>'+new Date(r.at).toLocaleString('fr-FR')+'</td><td>'+esc(r.matricule)+'</td><td>'+esc(r.student_id)+'</td><td>'+esc(r.action)+'</td><td>'+(r.success?'Réussi':'Refusé')+'</td></tr>'}).join('')}
-$('#go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});$('#msg').textContent=r.error?'Connexion refusée : '+r.error.message:'';if(!r.error)start()};
+ $('#lg').innerHTML=(l.data||[]).map(function(r){var a=r.action==='login'?'Connexion':esc(String(r.action).replace('bulletin ','Bulletin ')+' consulté');return '<tr><td>'+new Date(r.at).toLocaleString('fr-FR')+'</td><td>'+esc(r.matricule||r.student_id)+'</td><td>'+a+'</td><td>'+(r.success?'Réussi':'Refusé')+'</td></tr>'}).join('')}
+async function gen(c,onlyNew){
+ if(!onlyNew&&K[c]&&K[c].avec_code>0&&!confirm('Remplacer les codes de '+c+' ? Les codes déjà remis aux familles ne fonctionneront plus.'))return;
+ var r=await sb.rpc('make_class_codes',{p_class:c,p_only_new:onlyNew});
+ if(r.error){note('Échec : '+r.error.message);return}
+ var site=location.href.replace(/admin\.html.*$/,'');
+ $('#cct').textContent='Fiches – '+c;
+ $('#fch').innerHTML=(r.data||[]).map(function(x){return '<div class="fiche"><b>Institut Al Maarifa</b><br>Espace parents :<br><small>'+esc(site)+'</small><br>Élève : <b>'+esc(x.r_prenom)+' '+esc(x.r_nom)+'</b><br>Matricule : '+esc(x.r_mat)+'<br>Code : <b class="code">'+esc(x.r_code)+'</b></div>'}).join('')||'<p>Tous les élèves ont déjà un code.</p>';
+ $('#cc').hidden=false;$('#cc').scrollIntoView({behavior:'smooth'});load()}
+$('#cls').onclick=async function(e){var b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.gen)return gen(b.dataset.gen,b.dataset.new==='1');
+ if(!b.dataset.p)return;var on=b.dataset.on!=='1';
+ if(on&&!confirm('Publier le bulletin '+b.dataset.p+' de la classe '+b.dataset.c+' ? Les parents pourront le consulter.'))return;
+ var r=await sb.from('bulletin_publication').upsert({class_id:b.dataset.c,period:b.dataset.p,school_year:YEAR,validated:true,published:on,hidden:false},{onConflict:'class_id,period,school_year'});
+ note(r.error?'Échec de l’enregistrement.':(on?'Bulletin publié.':'Bulletin retiré.'));load()};
+$('#go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});$('#msg').textContent=r.error?'Connexion refusée : '+r.error.message:'';if(!r.error)start()};
 $('#out').onclick=async function(){await sb.auth.signOut();view(false)};
-$('#en').onchange=async function(){var r=await sb.from('parent_settings').update({enabled:this.checked}).eq('id',1);if(r.error){alert('Échec de l’enregistrement.');load()}};
-$('#pa').onclick=async function(){var r=await sb.from('bulletin_publication').insert({class_id:$('#pc').value.trim(),period:$('#pp').value,school_year:$('#py').value.trim()});if(r.error)alert('Ajout impossible (déjà existant ?).');load()};
-$('#pt').onchange=async function(e){var d=e.target.dataset,o={};o[d.f]=e.target.checked;var r=await sb.from('bulletin_publication').update(o).match({class_id:d.c,period:d.p,school_year:d.y});if(r.error){alert('Échec de l’enregistrement.');load()}};
-$('#mk').onclick=async function(){var r=await sb.rpc('make_parent_code',{p_student:$('#sid').value.trim()});$('#code').innerHTML=r.error?'<span class="er">Échec : '+esc(r.error.message)+'</span>':'Code à remettre à la famille : <b>'+esc(r.data)+'</b>'};
-$('#mkc').onclick=async function(){var r=await sb.rpc('make_class_codes',{p_class:$('#cl').value.trim()});$('#cl-out').innerHTML=r.error?'<tr><td colspan="4" class="er">Échec : '+esc(r.error.message)+'</td></tr>':((r.data||[]).map(function(x){return '<tr><td>'+esc(x.r_mat)+'</td><td>'+esc(x.r_nom)+'</td><td>'+esc(x.r_prenom)+'</td><td><b>'+esc(x.r_code)+'</b></td></tr>'}).join('')||'<tr><td colspan="4">Aucun élève dans cette classe.</td></tr>')};
+$('#en').onclick=async function(){var r=await sb.from('parent_settings').update({enabled:!EN}).eq('id',1);if(r.error)note('Échec de l’enregistrement.');else{setEn(!EN);note(EN?'Consultation ouverte.':'Consultation fermée.')}};
+$('#mk').onclick=async function(){var r=await sb.rpc('make_parent_code',{p_student:$('#sid').value.trim()});$('#code').innerHTML=r.error?'<span class="er">Échec : '+esc(r.error.message)+'</span>':'Code : <b>'+esc(r.data)+'</b>'};
 $('#prt').onclick=function(){window.print()};
 start();
 </script></body></html>
