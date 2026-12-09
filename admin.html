@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Administration – ALMAARIFA Espace Parents</title>
+<title>Administration – ALMAARIFA Espace Administration</title>
 <style>
 :root{--g:#0f5a2c;--g2:#0b4423;--bg:#f2f3f1;--c:#fff;--t:#1b261f;--m:#5d6a62;--b:#dde1dc;--ok:#1d7a3e;--er:#a3262a}
 @media(prefers-color-scheme:dark){:root{--g:#4fb06f;--bg:#101612;--c:#18211b;--t:#e8eee9;--m:#9aa89f;--b:#2b372f;--ok:#58c07a;--er:#ef7b7e}}
@@ -7,14 +7,14 @@
 header{background:#0b4423;color:#fff;padding:14px 20px;border-bottom:4px solid #f2c500;display:flex;justify-content:space-between;align-items:center;gap:10px}
 main{max-width:960px;margin:auto;padding:20px}.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:20px;margin-bottom:18px}
 h2{margin:0 0 6px;color:var(--g);font-size:1.2rem}.hint{color:var(--m);font-size:.92rem;margin:0 0 12px}
-input{font:inherit;padding:10px;border:1.5px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
+input,select{font:inherit;padding:10px;border:1.5px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
 button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
 button.alt{background:none;color:var(--g);border:1.5px solid var(--g);padding:7px 12px;font-size:.92rem}button:disabled{opacity:.4;cursor:default}
 table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1px solid var(--b);text-align:left;vertical-align:middle}
 .f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.er{color:var(--er)}.ov{overflow-x:auto}
 .pill{min-width:118px;font-size:.92rem;background:var(--b);color:var(--m)}.pill.on{background:var(--ok);color:#fff}
 .main-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.state{font-weight:700}.state.on{color:var(--ok)}.state.off{color:var(--er)}.warn{color:#b26a00}.ok{color:var(--ok)}#ir ul{margin:6px 0;padding-left:20px}
+.state{font-weight:700}.state.on{color:var(--ok)}.state.off{color:var(--er)}.warn{color:#b26a00}.ok{color:var(--ok)}#ir ul{margin:6px 0;padding-left:20px}.g td input{width:100%}.g td input.n{width:84px;text-align:center}.g tr.dirty td{background:color-mix(in srgb,var(--ok) 14%,transparent)}.g input.bad{border-color:var(--er)}.avg{text-align:center;color:var(--m)}
 .fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
 .fiche{border:1.5px dashed var(--m);border-radius:8px;padding:12px;font-size:.95rem;break-inside:avoid}.fiche b.code{font-size:1.2rem;letter-spacing:.04em}
 summary{cursor:pointer;font-weight:600;color:var(--g)}
@@ -28,6 +28,9 @@ summary{cursor:pointer;font-weight:600;color:var(--g)}
 <section class="card"><div class="main-sw"><div><h2>Consultation par les parents</h2><p class="hint" style="margin:0">Interrupteur général : fermé, plus aucun parent ne peut consulter.</p></div>
 <div class="f"><span id="enx" class="state"></span><button id="en"></button></div></div></section>
 <section class="card"><h2>Importer les notes</h2><p class="hint">Choisissez votre fichier Excel rempli avec le modèle ALMAARIFA. Il est vérifié d’abord : rien n’est enregistré avant votre confirmation. Un nouvel import met à jour les données existantes sans rien supprimer.</p><input type="file" id="xf" accept=".xlsx"><div id="ir" style="margin-top:10px"></div><button id="ib" hidden style="margin-top:8px">Importer</button></section>
+<section class="card"><h2>Saisie directe</h2><p class="hint">Pour ajouter ou corriger des notes sans Excel. Choisissez la classe, le trimestre et la matière, puis modifiez les cases. Les lignes modifiées sont colorées. Entrée passe à l’élève suivant.</p>
+<div class="f"><select id="sc" aria-label="Classe"></select><select id="st2" aria-label="Trimestre"><option>T1</option><option>T2</option><option>T3</option></select><select id="sm" aria-label="Matière"></select></div>
+<div class="ov" id="sg" style="margin-top:12px"></div><div class="f" id="sbar" hidden style="margin-top:10px"><button id="ss" disabled>Enregistrer</button><span id="sn" class="hint"></span></div></section>
 <section class="card"><h2>Bulletins par classe – <span id="yr"></span></h2><p class="hint">Cliquez sur un trimestre pour publier le bulletin de toute la classe, ou pour le retirer.</p>
 <div class="ov"><table><thead><tr><th>Classe</th><th>T1</th><th>T2</th><th>T3</th><th>Codes des familles</th></tr></thead><tbody id="cls"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div></section>
 <section class="card" id="cc" hidden><div class="f noprint" style="justify-content:space-between"><div><h2 id="cct"></h2><p class="hint" style="margin:0">Ces codes ne seront plus affichés après fermeture. Imprimez et découpez une fiche par famille.</p></div><button id="prt">Imprimer</button></div><div class="fiches" id="fch"></div></section>
@@ -56,7 +59,7 @@ async function load(){
  if(cl.error){$('#cls').innerHTML='<tr><td colspan="5" class="er">Liste des classes indisponible. Avez-vous exécuté 003_simplification_admin.sql ?</td></tr>'}
  else{var pb=await sb.from('bulletin_publication').select('class_id,period,validated,published,hidden').eq('school_year',YEAR);
   PUB={};(pb.data||[]).forEach(function(r){PUB[r.class_id+'|'+r.period]=r.validated&&r.published&&!r.hidden});
-  K={};(cl.data||[]).forEach(function(c){K[c.classe]=c});
+  K={};(cl.data||[]).forEach(function(c){K[c.classe]=c});fillCls(cl.data);
   $('#cls').innerHTML=(cl.data||[]).map(function(c){var miss=c.effectif-c.avec_code,e=esc(c.classe);
    return '<tr><td><b>'+e+'</b><br><small class="hint">'+c.effectif+' élèves</small></td>'+PER.map(function(p){var on=PUB[c.classe+'|'+p];return '<td><button class="pill'+(on?' on':'')+'" data-c="'+e+'" data-p="'+p+'" data-on="'+(on?1:0)+'">'+(on?'Publié':'Non publié')+'</button></td>'}).join('')+
    '<td><small class="hint">'+c.avec_code+' sur '+c.effectif+'</small><br><button class="alt" data-gen="'+e+'" data-new="1"'+(miss?'':' disabled')+'>Codes manquants</button> <button class="alt" data-gen="'+e+'" data-new="0">Tout régénérer</button></td></tr>'}).join('')||'<tr><td colspan="5">Aucune classe : importez d’abord les élèves.</td></tr>'}
@@ -127,6 +130,54 @@ $('#ib').onclick=async function(){if(!IMP)return;var b=this;b.disabled=true;$('#
  if(r.error){$('#ir').innerHTML='<p class="er"><b>Import refusé, rien n’a été enregistré.</b> '+esc(r.error.message)+'</p>';return}
  var d=r.data;$('#ir').innerHTML='<p class="ok"><b>Import terminé :</b> '+d.eleves+' élèves, '+d.matieres+' matières, '+d.notes+' notes, '+d.vie+' fiches de vie scolaire. Vous pouvez maintenant publier les bulletins ci-dessous.</p>';
  IMP=null;b.hidden=true;$('#xf').value='';load()};
+var DIRTY=0,G={},PREV={};
+function sel(){return {c:$('#sc').value,t:$('#st2').value,m:$('#sm').value}}
+async function fillMat(){var c=$('#sc').value;if(!c){$('#sm').innerHTML='';return}
+ var r=await sb.from('class_subjects').select('matiere').eq('classe',c).order('coef',{ascending:false}).order('matiere');
+ $('#sm').innerHTML=(r.data||[]).map(function(m){return '<option value="'+esc(m.matiere)+'">'+esc(m.matiere)+'</option>'}).join('')+'<option value="__vie">Vie scolaire (absences, décision)</option>'}
+function fillCls(d){var o=(d||[]).map(function(c){return '<option>'+esc(c.classe)+'</option>'}).join(''),el=$('#sc');if(el.dataset.sig===o)return;
+ el.dataset.sig=o;el.innerHTML=o;fillMat().then(loadGrid)}
+function cv(v,dec){return v==null?'':(dec?String(v).replace('.',','):String(v))}
+function inp(f,v,n,dec){var x=esc(cv(v,dec));return '<td><input class="'+n+'" data-f="'+f+'" data-o="'+x+'" value="'+x+'" inputmode="'+(n?'decimal':'text')+'"></td>'}
+function updAvg(tr){var a=tr.querySelector('.avg');if(!a)return;var d=numv(tr.querySelector('[data-f="devoir"]').value),c=numv(tr.querySelector('[data-f="composition"]').value);
+ a.textContent=(d==null&&c==null)||isNaN(d)||isNaN(c)?'':(((d==null?c:d)+(c==null?d:c))/2).toFixed(2).replace('.',',')}
+function cnt(){DIRTY=document.querySelectorAll('#sg tr.dirty').length;$('#sn').textContent=DIRTY?DIRTY+' ligne(s) modifiée(s), non enregistrée(s)':'Aucune modification';$('#ss').disabled=!DIRTY}
+async function loadGrid(){var S=sel();PREV=S;DIRTY=0;
+ if(!S.c||!S.m){$('#sg').innerHTML='';$('#sbar').hidden=true;return}
+ var st=await sb.from('students').select('matricule,nom,prenom').eq('classe',S.c).order('nom').order('prenom');
+ if(st.error){$('#sg').innerHTML='<p class="er">Lecture impossible. Avez-vous exécuté 005_saisie_directe.sql ?</p>';$('#sbar').hidden=true;return}
+ var vie=S.m==='__vie';G={vie:vie,stu:st.data||[],orig:{},c:S.c,t:S.t,m:S.m};
+ if(!G.stu.length){$('#sg').innerHTML='<p class="hint">Aucun élève dans cette classe.</p>';$('#sbar').hidden=true;return}
+ var ids=G.stu.map(function(x){return x.matricule}),q;
+ if(vie)q=await sb.from('vie_scolaire').select('*').eq('trimestre',S.t).eq('annee',YEAR).in('matricule',ids);
+ else q=await sb.from('grades').select('matricule,devoir,composition,appreciation').eq('matiere',S.m).eq('trimestre',S.t).eq('annee',YEAR).in('matricule',ids);
+ (q.data||[]).forEach(function(r){G.orig[r.matricule]=r});
+ var head=vie?['Élève','Abs. justifiées','Abs. injustifiées','Retards','Décision du conseil']:['Élève','Devoir','Composition','Moyenne','Appréciation'];
+ $('#sg').innerHTML='<table class="g"><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+G.stu.map(function(x){var o=G.orig[x.matricule]||{};
+  return '<tr data-m="'+esc(x.matricule)+'"><td>'+esc(x.nom)+' '+esc(x.prenom)+'</td>'+(vie?inp('abs_justifiees',o.abs_justifiees,'n')+inp('abs_injustifiees',o.abs_injustifiees,'n')+inp('retards',o.retards,'n')+inp('decision',o.decision,''):inp('devoir',o.devoir,'n',1)+inp('composition',o.composition,'n',1)+'<td class="avg"></td>'+inp('appreciation',o.appreciation,''))+'</tr>'}).join('')+'</tbody></table>';
+ [].forEach.call(document.querySelectorAll('#sg tbody tr'),updAvg);$('#sbar').hidden=false;cnt()}
+async function changed(e){if(DIRTY&&!confirm('Des modifications ne sont pas enregistrées. Les abandonner ?')){$('#sc').value=PREV.c;$('#st2').value=PREV.t;$('#sm').value=PREV.m;return}
+ if(e.target.id==='sc')await fillMat();loadGrid()}
+['#sc','#st2','#sm'].forEach(function(i){$(i).onchange=changed});
+$('#sg').addEventListener('input',function(e){var tr=e.target.closest('tr');if(!tr)return;e.target.classList.remove('bad');
+ tr.classList.toggle('dirty',[].some.call(tr.querySelectorAll('input'),function(i){return i.value!==i.dataset.o}));updAvg(tr);cnt()});
+$('#sg').addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();
+ var tr=e.target.closest('tr').nextElementSibling;if(tr){var n=tr.querySelector('[data-f="'+e.target.dataset.f+'"]');if(n){n.focus();n.select()}}});
+$('#ss').onclick=async function(){var trs=[].slice.call(document.querySelectorAll('#sg tr.dirty')),bad=0,up=[],del=[];
+ trs.forEach(function(tr){var m=tr.dataset.m;function el(f){return tr.querySelector('[data-f="'+f+'"]')}
+  function chk(f,v,ok){if(!ok){el(f).classList.add('bad');bad++}return v}
+  if(G.vie){var x=intv(el('abs_justifiees').value),y=intv(el('abs_injustifiees').value),z=intv(el('retards').value);
+   chk('abs_justifiees',x,!isNaN(x));chk('abs_injustifiees',y,!isNaN(y));chk('retards',z,!isNaN(z));
+   up.push({matricule:m,trimestre:G.t,annee:YEAR,abs_justifiees:x,abs_injustifiees:y,retards:z,decision:el('decision').value.trim()||null})}
+  else{var d=numv(el('devoir').value),c=numv(el('composition').value),a=el('appreciation').value.trim();
+   chk('devoir',d,d==null||(!isNaN(d)&&d>=0&&d<=20));chk('composition',c,c==null||(!isNaN(c)&&c>=0&&c<=20));
+   if(d==null&&c==null&&!a){if(G.orig[m])del.push(m)}else up.push({matricule:m,matiere:G.m,trimestre:G.t,annee:YEAR,devoir:d,composition:c,appreciation:a||null})}});
+ if(bad){note('Corrigez les cases en rouge (nombre entre 0 et 20).');return}
+ this.disabled=true;
+ if(up.length){var r=await sb.from(G.vie?'vie_scolaire':'grades').upsert(up,{onConflict:G.vie?'matricule,trimestre,annee':'matricule,matiere,trimestre,annee'});
+  if(r.error){note('Échec : '+r.error.message);this.disabled=false;return}}
+ for(var i=0;i<del.length;i++){await sb.from('grades').delete().match({matricule:del[i],matiere:G.m,trimestre:G.t,annee:YEAR})}
+ note('Enregistré.');loadGrid()};
 $('#prt').onclick=function(){window.print()};
 start();
 </script></body></html>
