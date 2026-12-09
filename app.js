@@ -28,14 +28,18 @@
     });
     $('#cards').innerHTML = h;
   }
+  function fmt(v) { return v == null ? '–' : String(v).replace('.', ','); }
   function tpl(b, k) {
-    var rows = b.subjects.map(function (s) { return '<tr><td>' + esc(s.name) + '</td><td class="n">' + esc(s.coef) + '</td><td class="n">' + num(s.devoir) + '</td><td class="n">' + num(s.compo) + '</td><td class="n">' + num(s.avg) + '</td><td>' + esc(s.comment) + '</td></tr>'; }).join('');
-    var tc = b.subjects.reduce(function (a, s) { return a + Number(s.coef); }, 0);
+    var rows = b.subjects.map(function (s) {
+      var ex = (s.exams || []).map(function (e) { return esc(e.label) + ' : ' + fmt(e.note) + '/' + esc(e.max); }).join('<br>');
+      return '<tr><td>' + esc(s.name) + '</td><td class="n">' + esc(s.coef) + '</td><td>' + ex + '</td><td class="n">' + num(s.avg) + '</td><td>' + esc(s.comment) + '</td></tr>';
+    }).join('');
+    var tc = b.subjects.reduce(function (t, s) { return t + Number(s.coef); }, 0);
     return '<div class="hd"><img src="' + $('.bar img').src + '" alt=""><div><h2>Institut Al Maarifa Thierno Djibril Ousmane Ba</h2><p>L’excellence au service de la réussite</p></div></div>' +
       '<h3>BULLETIN DE NOTES – ' + NAMES[k].toUpperCase() + ' – ' + esc(b.year) + '</h3>' +
       '<table><tr><td><b>Élève :</b> ' + esc(b.student.name) + '</td><td><b>Matricule :</b> ' + esc(b.student.matricule) + '</td></tr><tr><td><b>Classe :</b> ' + esc(b.student.classe) + '</td><td><b>Effectif :</b> ' + esc(b.student.effectif) + ' élèves</td></tr></table>' +
-      '<table><thead><tr><th>Matière</th><th>Coef.</th><th>Devoir</th><th>Compo.</th><th>Moyenne</th><th>Appréciation</th></tr></thead><tbody>' + rows +
-      '<tr class="tot"><td>Moyenne générale</td><td class="n">' + tc + '</td><td colspan="2"></td><td class="n">' + num(b.general) + '/20</td><td>Rang : ' + esc(b.rank) + ' sur ' + esc(b.student.effectif) + '</td></tr></tbody></table>' +
+      '<table><thead><tr><th>Matière</th><th>Coef.</th><th>Évaluations</th><th>Moyenne /20</th><th>Appréciation</th></tr></thead><tbody>' + rows +
+      '<tr class="tot"><td>Moyenne générale</td><td class="n">' + tc + '</td><td></td><td class="n">' + num(b.general) + '/20</td><td>Rang : ' + esc(b.rank) + ' sur ' + esc(b.student.effectif) + '</td></tr></tbody></table>' +
       '<div class="g2"><div><b>Absences et retards</b><table><tr><th>Absences justifiées</th><td class="n">' + esc(b.absences.justified) + '</td></tr><tr><th>Absences injustifiées</th><td class="n">' + esc(b.absences.unjustified) + '</td></tr><tr><th>Retards</th><td class="n">' + esc(b.absences.late) + '</td></tr></table></div>' +
       '<div class="box"><b>Décision du conseil de classe</b><br>' + esc(b.decision) + '</div></div>' +
       '<div class="sig"><div class="stamp">Cachet de l’établissement</div><div style="text-align:center">Le Directeur<div style="height:70px"></div>Signature</div></div>';
