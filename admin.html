@@ -14,7 +14,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1
 .f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.er{color:var(--er)}.ov{overflow-x:auto}
 .pill{min-width:118px;font-size:.92rem;background:var(--b);color:var(--m)}.pill.on{background:var(--ok);color:#fff}
 .main-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.state{font-weight:700}.state.on{color:var(--ok)}.state.off{color:var(--er)}
+.state{font-weight:700}.state.on{color:var(--ok)}.state.off{color:var(--er)}.warn{color:#b26a00}.ok{color:var(--ok)}#ir ul{margin:6px 0;padding-left:20px}
 .fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
 .fiche{border:1.5px dashed var(--m);border-radius:8px;padding:12px;font-size:.95rem;break-inside:avoid}.fiche b.code{font-size:1.2rem;letter-spacing:.04em}
 summary{cursor:pointer;font-weight:600;color:var(--g)}
@@ -27,6 +27,7 @@ summary{cursor:pointer;font-weight:600;color:var(--g)}
 <div id="app" hidden>
 <section class="card"><div class="main-sw"><div><h2>Consultation par les parents</h2><p class="hint" style="margin:0">Interrupteur général : fermé, plus aucun parent ne peut consulter.</p></div>
 <div class="f"><span id="enx" class="state"></span><button id="en"></button></div></div></section>
+<section class="card"><h2>Importer les notes</h2><p class="hint">Choisissez votre fichier Excel rempli avec le modèle ALMAARIFA. Il est vérifié d’abord : rien n’est enregistré avant votre confirmation. Un nouvel import met à jour les données existantes sans rien supprimer.</p><input type="file" id="xf" accept=".xlsx"><div id="ir" style="margin-top:10px"></div><button id="ib" hidden style="margin-top:8px">Importer</button></section>
 <section class="card"><h2>Bulletins par classe – <span id="yr"></span></h2><p class="hint">Cliquez sur un trimestre pour publier le bulletin de toute la classe, ou pour le retirer.</p>
 <div class="ov"><table><thead><tr><th>Classe</th><th>T1</th><th>T2</th><th>T3</th><th>Codes des familles</th></tr></thead><tbody id="cls"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div></section>
 <section class="card" id="cc" hidden><div class="f noprint" style="justify-content:space-between"><div><h2 id="cct"></h2><p class="hint" style="margin:0">Ces codes ne seront plus affichés après fermeture. Imprimez et découpez une fiche par famille.</p></div><button id="prt">Imprimer</button></div><div class="fiches" id="fch"></div></section>
@@ -35,6 +36,7 @@ summary{cursor:pointer;font-weight:600;color:var(--g)}
 <div class="ov" style="margin-top:18px"><b>Dernières consultations</b><table><thead><tr><th>Date</th><th>Matricule</th><th>Action</th><th>Résultat</th></tr></thead><tbody id="lg"></tbody></table></div></details></section>
 </div></main>
 <div id="st" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
@@ -78,6 +80,53 @@ $('#go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:
 $('#out').onclick=async function(){await sb.auth.signOut();view(false)};
 $('#en').onclick=async function(){var r=await sb.from('parent_settings').update({enabled:!EN}).eq('id',1);if(r.error)note('Échec de l’enregistrement.');else{setEn(!EN);note(EN?'Consultation ouverte.':'Consultation fermée.')}};
 $('#mk').onclick=async function(){var r=await sb.rpc('make_parent_code',{p_student:$('#sid').value.trim()});$('#code').innerHTML=r.error?'<span class="er">Échec : '+esc(r.error.message)+'</span>':'Code : <b>'+esc(r.data)+'</b>'};
+var IMP=null;
+function cell(v){return v==null?'':String(v).replace(/\s+/g,' ').trim()}
+function numv(v){if(v==null||v==='')return null;var n=typeof v==='number'?v:parseFloat(String(v).replace(',','.'));return isNaN(n)?NaN:n}
+function intv(v){if(v==null||v==='')return 0;var n=Number(v);return Number.isInteger(n)&&n>=0?n:NaN}
+function rows(wb,name){var k=wb.SheetNames.find(function(n){return n.toLowerCase().replace(/[^a-z_]/g,'')===name});if(!k)return null;
+ return XLSX.utils.sheet_to_json(wb.Sheets[k],{defval:null}).map(function(r){var o={};Object.keys(r).forEach(function(h){o[String(h).toLowerCase().trim()]=r[h]});return o})}
+function validate(wb){var E=[],W=[],D={eleves:[],matieres:[],notes:[],vie:[]},seen={};
+ function sheet(name,label,need,fn){var r=rows(wb,name);if(!r||!r.length)return;
+  var miss=need.filter(function(h){return !(h in r[0])});
+  if(miss.length){E.push(label+' : colonne(s) manquante(s) : '+miss.join(', '));return}
+  r.forEach(function(o,i){fn(o,function(m){E.push(label+', ligne '+(i+2)+' : '+m)})})}
+ function dup(k,err){if(seen[k]){err('doublon (même ligne déjà présente plus haut)');return true}seen[k]=1;return false}
+ sheet('eleves','Eleves',['matricule','nom','prenom','classe'],function(o,err){
+  var m=cell(o.matricule).toUpperCase(),n=cell(o.nom),p=cell(o.prenom),c=cell(o.classe);
+  if(!m||!n||!p||!c)return err('une case est vide');if(dup('e|'+m,err))return;
+  if(m==='ALM-2026-0142'&&n.toLowerCase()==='diallo')W.push('La ligne d’exemple (ALM-2026-0142 Diallo Awa) est encore dans la feuille Eleves.');
+  D.eleves.push({matricule:m,nom:n,prenom:p,classe:c})});
+ sheet('matieres','Matieres',['classe','matiere','coef'],function(o,err){
+  var c=cell(o.classe),m=cell(o.matiere),k=numv(o.coef);
+  if(!c||!m)return err('une case est vide');if(!(k>0))return err('coefficient invalide');if(dup('m|'+c+'|'+m,err))return;
+  D.matieres.push({classe:c,matiere:m,coef:k})});
+ sheet('notes','Notes',['matricule','matiere','trimestre','annee','devoir','composition','appreciation'],function(o,err){
+  var m=cell(o.matricule).toUpperCase(),ma=cell(o.matiere),t=cell(o.trimestre).toUpperCase(),a=cell(o.annee),d=numv(o.devoir),c=numv(o.composition);
+  if(!m||!ma||!a)return err('matricule, matière ou année vide');if(['T1','T2','T3'].indexOf(t)<0)return err('trimestre doit être T1, T2 ou T3');
+  if(isNaN(d)||isNaN(c)||(d!=null&&(d<0||d>20))||(c!=null&&(c<0||c>20)))return err('note invalide (nombre entre 0 et 20)');
+  if(dup('n|'+m+'|'+ma+'|'+t+'|'+a,err))return;
+  D.notes.push({matricule:m,matiere:ma,trimestre:t,annee:a,devoir:d,composition:c,appreciation:cell(o.appreciation)||null})});
+ sheet('vie_scolaire','Vie_scolaire',['matricule','trimestre','annee','abs_justifiees','abs_injustifiees','retards','decision'],function(o,err){
+  var m=cell(o.matricule).toUpperCase(),t=cell(o.trimestre).toUpperCase(),a=cell(o.annee),x=intv(o.abs_justifiees),y=intv(o.abs_injustifiees),z=intv(o.retards);
+  if(!m||!a)return err('matricule ou année vide');if(['T1','T2','T3'].indexOf(t)<0)return err('trimestre doit être T1, T2 ou T3');
+  if(isNaN(x)||isNaN(y)||isNaN(z))return err('absences et retards doivent être des nombres entiers');if(dup('v|'+m+'|'+t+'|'+a,err))return;
+  D.vie.push({matricule:m,trimestre:t,annee:a,abs_justifiees:x,abs_injustifiees:y,retards:z,decision:cell(o.decision)||null})});
+ return {D:D,E:E,W:W.filter(function(w,i){return W.indexOf(w)===i})}}
+function report(v){var D=v.D,n=D.eleves.length+D.matieres.length+D.notes.length+D.vie.length,h='';
+ if(!n&&!v.E.length){IMP=null;$('#ib').hidden=true;$('#ir').innerHTML='<p class="er">Aucune donnée trouvée. Vérifiez les noms des feuilles (Eleves, Matieres, Notes, Vie_scolaire).</p>';return}
+ h+='<p><b>Contenu du fichier :</b> '+D.eleves.length+' élèves, '+D.matieres.length+' matières, '+D.notes.length+' notes, '+D.vie.length+' fiches de vie scolaire.</p>';
+ if(v.E.length){h+='<p class="er"><b>À corriger dans le fichier ('+v.E.length+') :</b></p><ul class="er">'+v.E.slice(0,15).map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+(v.E.length>15?'<li>… et '+(v.E.length-15)+' autres</li>':'')+'</ul><p class="hint">Corrigez le fichier, puis choisissez-le à nouveau.</p>'}
+ if(v.W.length)h+='<ul class="warn">'+v.W.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul>';
+ if(!v.E.length)h+='<p class="ok"><b>Le fichier est correct.</b> Cliquez sur Importer pour l’enregistrer.</p>';
+ IMP=v.E.length?null:D;$('#ib').hidden=!IMP;$('#ir').innerHTML=h}
+$('#xf').onchange=function(){var f=this.files[0];IMP=null;$('#ib').hidden=true;if(!f)return;$('#ir').textContent='Lecture du fichier…';
+ f.arrayBuffer().then(function(b){report(validate(XLSX.read(b,{type:'array'})))}).catch(function(){$('#ir').innerHTML='<p class="er">Fichier illisible. Utilisez un fichier Excel .xlsx.</p>'})};
+$('#ib').onclick=async function(){if(!IMP)return;var b=this;b.disabled=true;$('#ir').textContent='Enregistrement en cours…';
+ var r=await sb.rpc('import_scolaire',{p:IMP});b.disabled=false;
+ if(r.error){$('#ir').innerHTML='<p class="er"><b>Import refusé, rien n’a été enregistré.</b> '+esc(r.error.message)+'</p>';return}
+ var d=r.data;$('#ir').innerHTML='<p class="ok"><b>Import terminé :</b> '+d.eleves+' élèves, '+d.matieres+' matières, '+d.notes+' notes, '+d.vie+' fiches de vie scolaire. Vous pouvez maintenant publier les bulletins ci-dessous.</p>';
+ IMP=null;b.hidden=true;$('#xf').value='';load()};
 $('#prt').onclick=function(){window.print()};
 start();
 </script></body></html>
