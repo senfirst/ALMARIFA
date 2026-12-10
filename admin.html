@@ -14,21 +14,30 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1
 .f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.er{color:var(--er)}.ov{overflow-x:auto}
 .pill{min-width:118px;font-size:.92rem;background:var(--b);color:var(--m)}.pill.on{background:var(--ok);color:#fff}
 .main-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.state{font-weight:700}.state.on{color:var(--ok)}.state.off{color:var(--er)}.warn{color:#b26a00}.ok{color:var(--ok)}#ir ul{margin:6px 0;padding-left:20px}.g td input{width:100%}.g td input.n{width:84px;text-align:center}.g tr.dirty td{background:color-mix(in srgb,var(--ok) 14%,transparent)}.g input.bad{border-color:var(--er)}.avg{text-align:center;color:var(--m)}h3{color:var(--g);font-size:1.05rem;margin:20px 0 6px}#gm{display:none}body.gmv #gm{display:block}body.gmv #app>section:not(#gm){display:none}.g td input[type=checkbox]{width:auto}.bw{display:inline-block;margin:2px 10px 2px 0;white-space:nowrap}.bw input{width:70px!important}label.l{display:inline-flex;gap:6px;align-items:center}
+.state{font-weight:700}.state.on{color:var(--ok)}.state.off{color:var(--er)}.warn{color:#b26a00}.ok{color:var(--ok)}#ir ul{margin:6px 0;padding-left:20px}.g td input{width:100%}.g td input.n{width:84px;text-align:center}.g tr.dirty td{background:color-mix(in srgb,var(--ok) 14%,transparent)}.g input.bad{border-color:var(--er)}.avg{text-align:center;color:var(--m)}h3{color:var(--g);font-size:1.05rem;margin:20px 0 6px}.vw{display:none}body[data-v="gm"] #gm,body[data-v="sv"] #sv{display:block}body[data-v] #app>section:not(.vw){display:none}.g td input[type=checkbox]{width:auto}.bw{display:inline-block;margin:2px 10px 2px 0;white-space:nowrap}.bw input{width:70px!important}label.l{display:inline-flex;gap:6px;align-items:center}
 .fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
 .fiche{border:1.5px dashed var(--m);border-radius:8px;padding:12px;font-size:.95rem;break-inside:avoid}.fiche b.code{font-size:1.2rem;letter-spacing:.04em}
 summary{cursor:pointer;font-weight:600;color:var(--g)}
 #st{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--g2);color:#fff;padding:10px 18px;border-radius:8px;display:none;max-width:90vw}
 @media print{body>header,#login,#app>section:not(#cc),#cc .noprint,#st{display:none!important}body{background:#fff;color:#000}.card{border:0}.fiche{color:#000;border-color:#000}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}.fgrid label,.sbc label{display:flex;flex-direction:column;gap:3px;font-size:.88rem;color:var(--m)}.fgrid input,.fgrid select{width:100%}
+.sbc{border:1.5px solid var(--b);border-radius:10px;padding:12px;margin-bottom:12px}.sbc .row1{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.cr{display:inline-flex;gap:4px;align-items:center;margin:4px 10px 4px 0;white-space:nowrap}.cr input{width:72px;text-align:center}.lockd{background:color-mix(in srgb,#b26a00 12%,transparent)}
+#bp{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:20;padding:12px}.tb{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.sheet{width:794px;min-height:1123px;margin:0 auto 16px;background:#fff;color:#1b261f;padding:40px 46px;border:1px solid #ccc;font-size:13px;line-height:1.4}
+.sheet .hd{display:flex;align-items:center;gap:16px;border-bottom:3px solid #0f5a2c;padding-bottom:12px}.sheet .hd img{height:84px}.sheet .hd h2{font-size:19px;color:#0f5a2c;margin:0}.sheet .hd p{margin:2px 0;color:#7a4a26;font-style:italic}
+.sheet h3{text-align:center;margin:16px 0 10px;font-size:17px;color:#0f5a2c;border:1.5px solid #0f5a2c;padding:6px}
+.sheet table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}.sheet th{background:#0f5a2c;color:#fff;text-align:left}.sheet th,.sheet td{border:1px solid #b8c2ba;padding:5px 7px}.sheet td.n{text-align:center}.sheet tr.tot td{background:#f2f3f1;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{border:1px solid #b8c2ba;padding:8px 10px;min-height:70px}.sig{display:flex;justify-content:space-between;margin-top:26px}.stamp{width:110px;height:110px;border:2px dashed #b8c2ba;border-radius:50%;display:grid;place-items:center;color:#8a948d;font-size:11px;text-align:center}
+@media print{@page{size:A4;margin:12mm}body.pb>*:not(#bp){display:none!important}#bp{position:static!important;background:#fff!important;overflow:visible!important;padding:0!important}#bp .tb{display:none}.sheet{width:100%;min-height:0;border:0;margin:0;padding:0;page-break-after:always}}
 </style></head><body>
 <header><b>Administration – ALMAARIFA Espace Parents</b><button id="out" class="alt" style="color:#fff;border-color:#fff" hidden>Se déconnecter</button></header>
 <main>
 <section class="card" id="login"><h2>Connexion</h2><div class="f"><input id="em" type="email" placeholder="E-mail" autocomplete="username"><input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password"><button id="go">Se connecter</button></div><p id="msg" class="er" role="alert"></p></section>
 <div id="app" hidden>
-<section class="card"><h2>Matières et compositions</h2><p class="hint">Créez vos matières, choisissez le nombre de compositions et le barème de chacune, classe par classe.</p><button id="gmb">Gestion des matières et des compositions</button></section>
-<section class="card" id="gm">
+<section class="card"><h2>Outils</h2><div class="f"><button id="svb" style="font-size:1.08rem;padding:13px 24px">Saisir un bulletin</button><button id="gmb" class="alt">Gestion des matières et des compositions</button></div><p class="hint" style="margin:10px 0 0">« Saisir un bulletin » : créez ou modifiez le bulletin d’un élève, puis générez-le en PDF.</p></section>
+<section class="card vw" id="gm">
 <div class="f" style="justify-content:space-between"><h2 style="margin:0">Gestion des matières et des compositions</h2><button class="alt" id="gmx">← Retour</button></div>
-<div class="f" style="margin-top:12px"><label class="l">Classe <select id="gc"></select></label><label class="l">Trimestre <select id="gt"><option>T1</option><option>T2</option><option>T3</option></select></label></div>
+<div class="f" style="margin-top:12px"><label class="l">Classe <select id="gc"></select></label><label class="l">Trimestre <select id="gt"><option>T1</option><option>T2</option><option>T3</option><option>S1</option><option>S2</option></select></label></div>
 <h3>1. Matières de la classe</h3><p class="hint">Modifiez le nom ou le coefficient, désactivez une matière pour la retirer des bulletins sans rien perdre. « Supprimer » retire la matière de la classe, mais ses notes restent dans la base.</p>
 <div class="ov"><table class="g"><thead><tr><th>Matière</th><th>Coef.</th><th>Active</th><th></th></tr></thead><tbody id="gs"></tbody></table></div>
 <div class="f" style="margin-top:8px"><button id="gsv" disabled>Enregistrer les matières</button><span id="gsn" class="hint"></span></div>
@@ -41,22 +50,41 @@ summary{cursor:pointer;font-weight:600;color:var(--g)}
 <section class="card"><div class="main-sw"><div><h2>Consultation par les parents</h2><p class="hint" style="margin:0">Interrupteur général : fermé, plus aucun parent ne peut consulter.</p></div>
 <div class="f"><span id="enx" class="state"></span><button id="en"></button></div></div></section>
 <section class="card"><h2>Importer les notes</h2><p class="hint">Choisissez votre fichier Excel rempli avec le modèle ALMAARIFA. Il est vérifié d’abord : rien n’est enregistré avant votre confirmation. Un nouvel import met à jour les données existantes sans rien supprimer.</p><input type="file" id="xf" accept=".xlsx"><div id="ir" style="margin-top:10px"></div><button id="ib" hidden style="margin-top:8px">Importer</button></section>
+<section class="card vw" id="sv">
+<div class="f" style="justify-content:space-between"><h2 style="margin:0">Saisir un bulletin</h2><button class="alt" id="svx">← Retour</button></div>
+<div id="sv1"><p class="hint">Renseignez l’élève, l’année et la période, puis cliquez sur Continuer. Si le bulletin existe déjà, il s’ouvre pour modification : aucun doublon n’est créé. Si le matricule existe, la fiche se remplit toute seule.</p>
+<div class="fgrid"><label>Nom<input id="fn"></label><label>Prénom<input id="fp"></label><label>Matricule<input id="fm"></label>
+<label>Année scolaire<input id="fy" placeholder="2026-2027"></label><label>Classe<input id="fc" list="cll" placeholder="CI, CP, 6e, 6ème A…"></label>
+<label>Période<select id="ft"><option value="T1">Premier trimestre</option><option value="T2">Deuxième trimestre</option><option value="T3">Troisième trimestre</option><option value="S1">Premier semestre</option><option value="S2">Deuxième semestre</option></select></label>
+<label>Sexe<select id="fs"><option value="">–</option><option value="M">Masculin</option><option value="F">Féminin</option></select></label><label>Date de naissance<input id="fd" type="date"></label><label>Lieu de naissance<input id="fl"></label></div>
+<datalist id="cll"></datalist><button id="fgo">Continuer</button>
+<details style="margin-top:16px"><summary>Retrouver un élève d’une classe</summary><div class="f" style="margin:10px 0"><select id="oc" aria-label="Classe"></select></div><div class="ov"><table class="g"><tbody id="ol"></tbody></table></div></details></div>
+<div id="sv2" hidden><div class="f" style="justify-content:space-between"><b id="svs"></b><button class="alt" id="svback">Changer d’élève ou de période</button></div>
+<p id="svn" style="margin:8px 0"></p><p class="hint">Les matières, coefficients et barèmes sont communs à toute la classe. « Supprimer la matière » efface seulement les notes de cet élève pour cette période.</p>
+<div id="svl"></div><button class="alt" id="sva">+ Ajouter une matière</button>
+<h3>Absences, retards et décisions</h3>
+<div class="fgrid"><label>Absences justifiées<input id="vj" class="n" inputmode="numeric"></label><label>Absences injustifiées<input id="vi" class="n" inputmode="numeric"></label><label>Retards<input id="vr" class="n" inputmode="numeric"></label></div>
+<div class="fgrid"><label>Décision du conseil de classe<input id="vd"></label><label>Observations du directeur<input id="vo"></label></div>
+<p id="sverr" class="er" role="alert"></p>
+<div class="f"><button id="svsave" class="alt">Enregistrer</button><button id="svgen">Générer le bulletin</button></div></div>
+</section>
 <section class="card"><h2>Saisie directe</h2><p class="hint">Pour ajouter ou corriger des notes sans Excel. Choisissez la classe, le trimestre et la matière, puis modifiez les cases. Les lignes modifiées sont colorées. Entrée passe à l’élève suivant.</p>
-<div class="f"><select id="sc" aria-label="Classe"></select><select id="st2" aria-label="Trimestre"><option>T1</option><option>T2</option><option>T3</option></select><select id="sm" aria-label="Matière"></select></div>
+<div class="f"><select id="sc" aria-label="Classe"></select><select id="st2" aria-label="Période"><option>T1</option><option>T2</option><option>T3</option><option>S1</option><option>S2</option></select><select id="sm" aria-label="Matière"></select></div>
 <div class="ov" id="sg" style="margin-top:12px"></div><div class="f" id="sbar" hidden style="margin-top:10px"><button id="ss" disabled>Enregistrer</button><span id="sn" class="hint"></span></div></section>
 <section class="card"><h2>Bulletins par classe – <span id="yr"></span></h2><p class="hint">Cliquez sur un trimestre pour publier le bulletin de toute la classe, ou pour le retirer.</p>
-<div class="ov"><table><thead><tr><th>Classe</th><th>T1</th><th>T2</th><th>T3</th><th>Codes des familles</th></tr></thead><tbody id="cls"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div></section>
+<div class="ov"><table><thead><tr><th>Classe</th><th>T1</th><th>T2</th><th>T3</th><th>S1</th><th>S2</th><th>Codes des familles</th></tr></thead><tbody id="cls"><tr><td colspan="7">Chargement…</td></tr></tbody></table></div></section>
 <section class="card" id="cc" hidden><div class="f noprint" style="justify-content:space-between"><div><h2 id="cct"></h2><p class="hint" style="margin:0">Ces codes ne seront plus affichés après fermeture. Imprimez et découpez une fiche par famille.</p></div><button id="prt">Imprimer</button></div><div class="fiches" id="fch"></div></section>
 <section class="card"><details><summary>Autres outils : code d’un seul élève, journal</summary>
 <div style="margin-top:14px"><b>Code d’un seul élève</b><div class="f" style="margin-top:6px"><input id="sid" placeholder="Matricule"><button id="mk" class="alt">Générer</button><span id="code"></span></div></div>
 <div class="ov" style="margin-top:18px"><b>Dernières consultations</b><table><thead><tr><th>Date</th><th>Matricule</th><th>Action</th><th>Résultat</th></tr></thead><tbody id="lg"></tbody></table></div></details></section>
 </div></main>
+<div id="bp" hidden><div class="tb"><button class="alt" id="bpx">← Fermer</button><button id="bpp">Imprimer / Enregistrer en PDF</button></div><div id="bpc"></div></div>
 <div id="st" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-var $=function(s){return document.querySelector(s)},C=window.CFG||{},YEAR=C.YEAR||'2026-2027',PUB={},K={},EN=false,PER=['T1','T2','T3'];
+var $=function(s){return document.querySelector(s)},C=window.CFG||{},YEAR=C.YEAR||'2026-2027',PUB={},K={},EN=false,PER=['T1','T2','T3','S1','S2'];
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 function note(t){var e=$('#st');e.textContent=t;e.style.display='block';clearTimeout(note.h);note.h=setTimeout(function(){e.style.display='none'},3500)}
 if(!C.SUPABASE_URL){$('#msg').textContent='Renseignez SUPABASE_URL et ANON_KEY dans config.js.'}
@@ -69,13 +97,13 @@ function setEn(v){EN=v;$('#enx').textContent=v?'Ouverte':'Fermée';$('#enx').cla
 async function load(){
  var st=await sb.from('parent_settings').select('enabled').eq('id',1).single();setEn(!!(st.data&&st.data.enabled));
  var cl=await sb.rpc('admin_classes');
- if(cl.error){$('#cls').innerHTML='<tr><td colspan="5" class="er">Liste des classes indisponible. Avez-vous exécuté 003_simplification_admin.sql ?</td></tr>'}
+ if(cl.error){$('#cls').innerHTML='<tr><td colspan="7" class="er">Liste des classes indisponible. Avez-vous exécuté 003_simplification_admin.sql ?</td></tr>'}
  else{var pb=await sb.from('bulletin_publication').select('class_id,period,validated,published,hidden').eq('school_year',YEAR);
   PUB={};(pb.data||[]).forEach(function(r){PUB[r.class_id+'|'+r.period]=r.validated&&r.published&&!r.hidden});
   K={};(cl.data||[]).forEach(function(c){K[c.classe]=c});fillCls(cl.data);
   $('#cls').innerHTML=(cl.data||[]).map(function(c){var miss=c.effectif-c.avec_code,e=esc(c.classe);
    return '<tr><td><b>'+e+'</b><br><small class="hint">'+c.effectif+' élèves</small></td>'+PER.map(function(p){var on=PUB[c.classe+'|'+p];return '<td><button class="pill'+(on?' on':'')+'" data-c="'+e+'" data-p="'+p+'" data-on="'+(on?1:0)+'">'+(on?'Publié':'Non publié')+'</button></td>'}).join('')+
-   '<td><small class="hint">'+c.avec_code+' sur '+c.effectif+'</small><br><button class="alt" data-gen="'+e+'" data-new="1"'+(miss?'':' disabled')+'>Codes manquants</button> <button class="alt" data-gen="'+e+'" data-new="0">Tout régénérer</button></td></tr>'}).join('')||'<tr><td colspan="5">Aucune classe : importez d’abord les élèves.</td></tr>'}
+   '<td><small class="hint">'+c.avec_code+' sur '+c.effectif+'</small><br><button class="alt" data-gen="'+e+'" data-new="1"'+(miss?'':' disabled')+'>Codes manquants</button> <button class="alt" data-gen="'+e+'" data-new="0">Tout régénérer</button></td></tr>'}).join('')||'<tr><td colspan="7">Aucune classe : importez d’abord les élèves.</td></tr>'}
  var l=await sb.from('consult_log').select('*').order('at',{ascending:false}).limit(50);
  $('#lg').innerHTML=(l.data||[]).map(function(r){var a=r.action==='login'?'Connexion':esc(String(r.action).replace('bulletin ','Bulletin ')+' consulté');return '<tr><td>'+new Date(r.at).toLocaleString('fr-FR')+'</td><td>'+esc(r.matricule||r.student_id)+'</td><td>'+a+'</td><td>'+(r.success?'Réussi':'Refusé')+'</td></tr>'}).join('')}
 async function gen(c,onlyNew){
@@ -149,7 +177,7 @@ async function fillMat(){var c=$('#sc').value;if(!c){$('#sm').innerHTML='';retur
  var r=await sb.from('class_subjects').select('matiere').eq('classe',c).eq('actif',true).order('coef',{ascending:false}).order('matiere');
  $('#sm').innerHTML=(r.data||[]).map(function(m){return '<option value="'+esc(m.matiere)+'">'+esc(m.matiere)+'</option>'}).join('')+'<option value="__vie">Vie scolaire (absences, décision)</option>'}
 function fillCls(d){var o=(d||[]).map(function(c){return '<option>'+esc(c.classe)+'</option>'}).join(''),el=$('#sc');if(el.dataset.sig===o)return;
- el.dataset.sig=o;el.innerHTML=o;$('#gc').innerHTML=o;fillMat().then(loadGrid)}
+ el.dataset.sig=o;el.innerHTML=o;$('#gc').innerHTML=o;$('#oc').innerHTML=o;$('#cll').innerHTML=STD+o;fillMat().then(loadGrid)}
 function cv(v,dec){return v==null?'':(dec?String(v).replace('.',','):String(v))}
 function inp(f,v,n,dec){var x=esc(cv(v,dec));return '<td><input class="'+n+'" data-f="'+f+'" data-o="'+x+'" value="'+x+'" inputmode="'+(n?'decimal':'text')+'"></td>'}
 function updAvg(tr){var a=tr.querySelector('.avg');if(!a)return;var v;
@@ -209,7 +237,8 @@ $('#ss').onclick=async function(){var trs=[].slice.call(document.querySelectorAl
   else await sb.from('grades').delete().match({matricule:k.matricule,matiere:G.m,trimestre:G.t,annee:YEAR})}
  note('Enregistré.');loadGrid()};
 /* ---- Gestion des matières et des compositions ---- */
-function gmOpen(on){document.body.classList.toggle('gmv',on);if(on)gmLoad();else fillMat().then(loadGrid);window.scrollTo(0,0)}
+function openV(v){if(v)document.body.setAttribute('data-v',v);else document.body.removeAttribute('data-v');window.scrollTo(0,0)}
+function gmOpen(on){openV(on?'gm':'');if(on)gmLoad();else fillMat().then(loadGrid)}
 $('#gmb').onclick=function(){gmOpen(true)};$('#gmx').onclick=function(){gmOpen(false)};
 ['#gc','#gt'].forEach(function(i){$(i).onchange=gmLoad});
 function bars(list){return list.length?list.map(function(b,i){return '<span class="bw">Compo '+(i+1)+' sur <input class="n" data-b="'+i+'" value="'+esc(b)+'" inputmode="decimal"></span>'}).join(''):'<span class="hint">Barème standard : devoir + composition sur 20</span>'}
@@ -251,6 +280,89 @@ $('#gev').onclick=async function(){var c=$('#gc').value,t=$('#gt').value,trs=[].
  var ts=$('#gall').checked?['T1','T2','T3']:[t];
  for(var j=0;j<jobs.length;j++)for(var q=0;q<ts.length;q++){var r=await sb.rpc('set_subject_exams',{p_classe:c,p_matiere:jobs[j].m,p_trim:ts[q],p_annee:YEAR,p_baremes:jobs[j].b});if(r.error){note('Échec : '+r.error.message);gmLoad();return}}
  note('Compositions enregistrées.');gmLoad()};
+/* ---- Saisir un bulletin ---- */
+var STD=['CI','CP','CE1','CE2','CM1','CM2','6e','5e','4e','3e','Seconde','Première','Terminale'].map(function(c){return '<option>'+c+'</option>'}).join('');
+var SV={cls:'',mat:'',an:'',tr:'',removed:[]},NM={T1:'Premier trimestre',T2:'Deuxième trimestre',T3:'Troisième trimestre',S1:'Premier semestre',S2:'Deuxième semestre'};
+$('#cll').innerHTML=STD;
+function num(v){return v==null?'–':Number(v).toFixed(2).replace('.',',')}
+function fmtn(v){return v==null?'–':String(v).replace('.',',')}
+function fmtD(d){return d?String(d).split('-').reverse().join('/'):''}
+function tpl(b,k){var st=b.student,tc=0,rows=b.subjects.map(function(s){tc+=Number(s.coef);
+  var ex=(s.exams||[]).map(function(e){return esc(e.label)+' : '+fmtn(e.note)+'/'+esc(e.max)}).join('<br>');
+  return '<tr><td>'+esc(s.name)+'</td><td class="n">'+esc(s.coef)+'</td><td>'+ex+'</td><td class="n">'+num(s.avg)+'</td><td>'+esc(s.comment)+'</td></tr>'}).join('');
+ return '<div class="hd"><img src="logo.png" alt="" onerror="this.style.display=\'none\'"><div><h2>Institut Al Maarifa Thierno Djibril Ousmane Ba</h2><p>L’excellence au service de la réussite</p></div></div>'+
+ '<h3>BULLETIN DE NOTES – '+esc((NM[k]||k).toUpperCase())+' – '+esc(b.year)+'</h3>'+
+ '<table><tr><td><b>Élève :</b> '+esc(st.name)+'</td><td><b>Matricule :</b> '+esc(st.matricule)+'</td></tr><tr><td><b>Classe :</b> '+esc(st.classe)+'</td><td><b>Effectif :</b> '+esc(st.effectif)+' élèves</td></tr>'+
+ (st.birth||st.sexe?'<tr><td><b>Né(e) le :</b> '+esc(fmtD(st.birth))+'</td><td><b>Sexe :</b> '+(st.sexe==='M'?'Masculin':st.sexe==='F'?'Féminin':'')+'</td></tr>':'')+'</table>'+
+ '<table><thead><tr><th>Matière</th><th>Coef.</th><th>Évaluations</th><th>Moyenne /20</th><th>Appréciation</th></tr></thead><tbody>'+rows+
+ '<tr class="tot"><td>Moyenne générale</td><td class="n">'+tc+'</td><td></td><td class="n">'+num(b.general)+'/20</td><td>Rang : '+esc(b.rank)+' sur '+esc(st.effectif)+(b.mention?'<br>'+esc(b.mention):'')+'</td></tr></tbody></table>'+
+ '<div class="g2"><div><b>Absences et retards</b><table><tr><th>Absences justifiées</th><td class="n">'+esc(b.absences.justified)+'</td></tr><tr><th>Absences injustifiées</th><td class="n">'+esc(b.absences.unjustified)+'</td></tr><tr><th>Retards</th><td class="n">'+esc(b.absences.late)+'</td></tr></table></div>'+
+ '<div class="box"><b>Décision du conseil de classe</b><br>'+esc(b.decision)+'<br><br><b>Observations du directeur</b><br>'+esc(b.observation)+'</div></div>'+
+ '<div class="sig"><div class="stamp">Cachet de l’établissement</div><div style="text-align:center">Le Directeur<div style="height:70px"></div>Signature</div></div>'}
+function showB(arr,k){$('#bpc').innerHTML=arr.map(function(b){return '<div class="sheet">'+tpl(b,k)+'</div>'}).join('');$('#bp').hidden=false;document.body.classList.add('pb')}
+$('#bpx').onclick=function(){$('#bp').hidden=true;document.body.classList.remove('pb')};$('#bpp').onclick=function(){window.print()};
+function crHtml(b,n){return '<span class="cr">Note <input class="nt" value="'+esc(cv(n,1))+'" inputmode="decimal"> sur <input class="br" value="'+esc(cv(b,1))+'" inputmode="decimal"><button class="alt" data-cdel title="Retirer cette composition">✕</button></span>'}
+function cardHtml(s){
+ if(s.locked)return '<div class="sbc lockd" data-locked="1"><b>'+esc(s.matiere)+'</b> : des notes au format devoir/composition existent déjà pour cette classe. Modifiez-les depuis la Saisie directe.</div>';
+ var cr=(s.baremes||[]).map(function(b,j){return crHtml(b,(s.notes||[])[j])}).join('');
+ return '<div class="sbc" data-old="'+esc(s.matiere||'')+'" data-cfg="'+esc(JSON.stringify(s.baremes||[]))+'"><div class="row1"><label>Matière<input class="nm" value="'+esc(s.matiere||'')+'"></label><label>Coefficient<input class="cf n" style="width:80px" value="'+esc(cv(s.coef==null?1:s.coef,1))+'" inputmode="decimal"></label><button class="alt" data-sdel>Supprimer la matière</button></div><div class="crs" style="margin-top:6px">'+cr+'</div><button class="alt" data-cadd style="margin:4px 0">+ Composition</button><label>Appréciation<input class="ap" value="'+esc(s.appreciation||'')+'"></label></div>'}
+$('#svl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.closest('.sbc');
+ if(b.hasAttribute('data-cadd'))c.querySelector('.crs').insertAdjacentHTML('beforeend',crHtml('',''));
+ else if(b.hasAttribute('data-cdel'))b.closest('.cr').remove();
+ else if(b.hasAttribute('data-sdel')){var nm=cell(c.querySelector('.nm').value)||'cette matière';
+  if(!confirm('Supprimer « '+nm+' » du bulletin de cet élève ? Ses notes pour cette période seront effacées. La matière reste dans la classe.'))return;
+  if(c.dataset.old)SV.removed.push(c.dataset.old);c.remove()}});
+$('#sva').onclick=function(){$('#svl').insertAdjacentHTML('beforeend',cardHtml({matiere:'',coef:1,baremes:[''],notes:[''],appreciation:''}))};
+$('#svb').onclick=function(){openV('sv');$('#sv1').hidden=false;$('#sv2').hidden=true;if(!$('#fy').value)$('#fy').value=YEAR;svList()};
+$('#svx').onclick=function(){openV('');loadGrid()};
+$('#svback').onclick=function(){$('#sv1').hidden=false;$('#sv2').hidden=true};
+async function svList(){var c=$('#oc').value;if(!c){$('#ol').innerHTML='';return}
+ var r=await sb.from('students').select('matricule,nom,prenom').eq('classe',c).order('nom').order('prenom');
+ $('#ol').innerHTML=(r.data||[]).map(function(x){return '<tr><td>'+esc(x.nom)+' '+esc(x.prenom)+'</td><td>'+esc(x.matricule)+'</td><td><button class="alt" data-open="'+esc(x.matricule)+'">Ouvrir</button></td></tr>'}).join('')||'<tr><td class="hint">Aucun élève dans cette classe.</td></tr>'}
+$('#oc').onchange=svList;
+$('#ol').addEventListener('click',function(e){var b=e.target.closest('button[data-open]');if(!b)return;
+ $('#fm').value=b.dataset.open;$('#fc').value=$('#oc').value;$('#fn').value='';$('#fp').value='';$('#fgo').click()});
+$('#fgo').onclick=async function(){var mat=cell($('#fm').value).toUpperCase(),an=cell($('#fy').value),tr=$('#ft').value,cl=cell($('#fc').value);$('#sverr').textContent='';
+ if(!mat||!an){note('Indiquez le matricule et l’année scolaire.');return}
+ var r=await sb.rpc('admin_load_bulletin',{p_mat:mat,p_classe:cl,p_trim:tr,p_annee:an});
+ if(r.error){note('Échec : '+r.error.message);return}
+ var d=r.data,st=d.student||{};
+ if(d.existe){[['fn','nom'],['fp','prenom'],['fs','sexe'],['fl','lieu_naissance'],['fd','date_naissance']].forEach(function(p){if(!cell($('#'+p[0]).value)&&st[p[1]])$('#'+p[0]).value=st[p[1]]});
+  if(cl&&cl!==st.classe)note('Classe actuelle de l’élève : '+st.classe+'.');cl=st.classe;$('#fc').value=cl}
+ else if(!cell($('#fn').value)||!cell($('#fp').value)||!cl){note('Élève inconnu : renseignez son nom, son prénom et sa classe.');return}
+ SV.cls=cl;SV.mat=mat;SV.an=an;SV.tr=tr;SV.removed=[];$('#fm').value=mat;
+ var vie=d.vie||{},has=(d.subjects||[]).some(function(s){return (s.notes||[]).some(function(n){return n!=null})||s.appreciation})||!!d.vie;
+ $('#svs').textContent=(cell($('#fn').value)+' '+cell($('#fp').value))+' · '+mat+' · classe '+cl+' · '+NM[tr]+' '+an;
+ $('#svn').className=has?'warn':'ok';$('#svn').textContent=has?'Bulletin déjà enregistré : vous le modifiez, aucun doublon ne sera créé.':'Nouveau bulletin.';
+ $('#svl').innerHTML=(d.subjects||[]).map(cardHtml).join('')||'<p class="hint">Aucune matière dans cette classe : ajoutez-en avec le bouton ci-dessous.</p>';
+ $('#vj').value=cv(vie.abs_justifiees);$('#vi').value=cv(vie.abs_injustifiees);$('#vr').value=cv(vie.retards);$('#vd').value=vie.decision||'';$('#vo').value=vie.observation_directeur||'';
+ $('#sv1').hidden=true;$('#sv2').hidden=false;window.scrollTo(0,0)};
+function svCollect(){var subs=[],names={},err='';
+ [].forEach.call(document.querySelectorAll('#svl .sbc'),function(c){if(c.dataset.locked||err)return;
+  var m=cell(c.querySelector('.nm').value),k=numv(c.querySelector('.cf').value);
+  if(!m){err='Une matière n’a pas de nom.';return}if(!(k>0)){err='Coefficient invalide pour « '+m+' ».';return}
+  if(names[m.toLowerCase()]){err='La matière « '+m+' » apparaît deux fois.';return}names[m.toLowerCase()]=1;
+  var bs=[],ns=[];
+  [].forEach.call(c.querySelectorAll('.cr'),function(r){if(err)return;var bv=r.querySelector('.br').value.trim(),nv=r.querySelector('.nt').value.trim();if(!bv&&!nv)return;
+   var b=numv(bv),n=numv(nv);if(!bv||isNaN(b)||!(b>0)){err='Barème invalide pour « '+m+' ».';return}
+   if(nv&&(isNaN(n)||n<0||n>b)){err='Note invalide pour « '+m+' » : elle doit être entre 0 et '+b+'.';return}
+   bs.push(b);ns.push(nv?n:null)});
+  subs.push({old:c.dataset.old||null,matiere:m,coef:k,baremes:bs,notes:ns,appreciation:c.querySelector('.ap').value.trim(),cfg:c.dataset.cfg})});
+ return {subs:subs,err:err}}
+async function svSave(){$('#sverr').textContent='';var c=svCollect();if(c.err){$('#sverr').textContent=c.err;return false}
+ var vj=intv($('#vj').value),vi=intv($('#vi').value),vr=intv($('#vr').value);
+ if(isNaN(vj)||isNaN(vi)||isNaN(vr)){$('#sverr').textContent='Les absences et les retards doivent être des nombres entiers.';return false}
+ var ch=c.subs.filter(function(s){var o=JSON.parse(s.cfg||'[]');return o.length&&JSON.stringify(o)!==JSON.stringify(s.baremes)}).map(function(s){return s.matiere});
+ if(ch.length&&!confirm('Le barème de '+ch.join(', ')+' sera modifié pour toute la classe '+SV.cls+'. Continuer ?'))return false;
+ var payload={student:{matricule:SV.mat,nom:cell($('#fn').value),prenom:cell($('#fp').value),classe:SV.cls,sexe:$('#fs').value,date_naissance:$('#fd').value,lieu_naissance:cell($('#fl').value)},
+  annee:SV.an,trimestre:SV.tr,removed:SV.removed,
+  subjects:c.subs.map(function(s){return {old:s.old,matiere:s.matiere,coef:s.coef,baremes:s.baremes,notes:s.notes,appreciation:s.appreciation}}),
+  vie:{abs_justifiees:vj,abs_injustifiees:vi,retards:vr,decision:$('#vd').value.trim(),observation_directeur:$('#vo').value.trim()}};
+ var r=await sb.rpc('admin_save_bulletin',{p:payload});
+ if(r.error){$('#sverr').textContent='Rien n’a été enregistré. '+r.error.message;return false}return true}
+$('#svsave').onclick=async function(){this.disabled=true;if(await svSave()){note('Bulletin enregistré.');$('#fgo').click()}this.disabled=false};
+$('#svgen').onclick=async function(){this.disabled=true;if(await svSave()){var r=await sb.rpc('admin_bulletin',{p_mat:SV.mat,p_trim:SV.tr,p_annee:SV.an});
+  if(r.error)$('#sverr').textContent='Bulletin enregistré, mais l’aperçu a échoué : '+r.error.message;else{$('#fgo').click();showB([r.data],SV.tr)}}this.disabled=false};
 $('#prt').onclick=function(){window.print()};
 start();
 </script></body></html>
