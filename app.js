@@ -3,6 +3,8 @@
   var C = window.CFG || {};
   if (!C.API_URL) { $('#demo').hidden = false; return; }
   var tok = '', BL = [], YEAR = '';
+  NAMES.S1 = 'Premier semestre'; NAMES.S2 = 'Deuxième semestre';
+  function fmtD(d) { return d ? String(d).split('-').reverse().join('/') : ''; }
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var num = function (v) { return v == null ? '–' : Number(v).toFixed(2); };
   function call(body) {
@@ -20,7 +22,7 @@
   };
   function render() {
     var h = '';
-    ['T1', 'T2', 'T3'].forEach(function (k) {
+    ['T1', 'T2', 'T3', 'S1', 'S2'].filter(function (k) { return k[0] === 'T' || BL.some(function (b) { return b.period === k; }); }).forEach(function (k) {
       var ok = BL.some(function (b) { return b.period === k; });
       h += '<div class="card"><span class="tag' + (ok ? '' : ' off') + '">' + (ok ? 'Publié' : 'Pas encore disponible') + '</span><h3>' + NAMES[k] + '</h3><small style="color:var(--mu)">Année scolaire ' + esc(YEAR) + '</small>' +
         (ok ? '<div class="acts"><button class="btn sm" data-open="' + k + '" type="button">Consulter</button><button class="btn alt" data-pdf="' + k + '" type="button">Télécharger en PDF</button></div>'
@@ -37,11 +39,11 @@
     var tc = b.subjects.reduce(function (t, s) { return t + Number(s.coef); }, 0);
     return '<div class="hd"><img src="' + $('.bar img').src + '" alt=""><div><h2>Institut Al Maarifa Thierno Djibril Ousmane Ba</h2><p>L’excellence au service de la réussite</p></div></div>' +
       '<h3>BULLETIN DE NOTES – ' + NAMES[k].toUpperCase() + ' – ' + esc(b.year) + '</h3>' +
-      '<table><tr><td><b>Élève :</b> ' + esc(b.student.name) + '</td><td><b>Matricule :</b> ' + esc(b.student.matricule) + '</td></tr><tr><td><b>Classe :</b> ' + esc(b.student.classe) + '</td><td><b>Effectif :</b> ' + esc(b.student.effectif) + ' élèves</td></tr></table>' +
+      '<table><tr><td><b>Élève :</b> ' + esc(b.student.name) + '</td><td><b>Matricule :</b> ' + esc(b.student.matricule) + '</td></tr><tr><td><b>Classe :</b> ' + esc(b.student.classe) + '</td><td><b>Effectif :</b> ' + esc(b.student.effectif) + ' élèves</td></tr>' + (b.student.birth || b.student.sexe ? '<tr><td><b>Né(e) le :</b> ' + esc(fmtD(b.student.birth)) + '</td><td><b>Sexe :</b> ' + (b.student.sexe === 'M' ? 'Masculin' : b.student.sexe === 'F' ? 'Féminin' : '') + '</td></tr>' : '') + '</table>' +
       '<table><thead><tr><th>Matière</th><th>Coef.</th><th>Évaluations</th><th>Moyenne /20</th><th>Appréciation</th></tr></thead><tbody>' + rows +
-      '<tr class="tot"><td>Moyenne générale</td><td class="n">' + tc + '</td><td></td><td class="n">' + num(b.general) + '/20</td><td>Rang : ' + esc(b.rank) + ' sur ' + esc(b.student.effectif) + '</td></tr></tbody></table>' +
+      '<tr class="tot"><td>Moyenne générale</td><td class="n">' + tc + '</td><td></td><td class="n">' + num(b.general) + '/20</td><td>Rang : ' + esc(b.rank) + ' sur ' + esc(b.student.effectif) + (b.mention ? '<br>' + esc(b.mention) : '') + '</td></tr></tbody></table>' +
       '<div class="g2"><div><b>Absences et retards</b><table><tr><th>Absences justifiées</th><td class="n">' + esc(b.absences.justified) + '</td></tr><tr><th>Absences injustifiées</th><td class="n">' + esc(b.absences.unjustified) + '</td></tr><tr><th>Retards</th><td class="n">' + esc(b.absences.late) + '</td></tr></table></div>' +
-      '<div class="box"><b>Décision du conseil de classe</b><br>' + esc(b.decision) + '</div></div>' +
+      '<div class="box"><b>Décision du conseil de classe</b><br>' + esc(b.decision) + '<br><br><b>Observations du directeur</b><br>' + esc(b.observation) + '</div></div>' +
       '<div class="sig"><div class="stamp">Cachet de l’établissement</div><div style="text-align:center">Le Directeur<div style="height:70px"></div>Signature</div></div>';
   }
   function open(k, print) {
